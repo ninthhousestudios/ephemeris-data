@@ -1,0 +1,7 @@
+[
+  {"filename": "de200.eph", "url": "https://ephe.scryr.io/jpl/de200.eph", "sizeBytes": 42958608, "sha256": "6124297876b248a186a79fbb7b638a3654923a1622a86d5174bb224c5abfa5f0", "startYear": 1600, "endYear": 2169},
+  {"filename": "de406e.eph", "url": "https://ephe.scryr.io/jpl/de406e.eph", "sizeBytes": 359632000, "sha256": "00b7359c35b3c3d8c2decd4d1fbc4d9ff472fdbf56128b2ccdec931a75632701", "startYear": -5410, "endYear": 5409},
+  {"filename": "de431.eph", "url": "https://ephe.scryr.io/jpl/de431.eph", "sizeBytes": 2788676624, "sha256": "fe3d0323d26ada11f8d8228fda9ca590c7eb00cee8b22dff1839f74f5be71149", "startYear": -13000, "endYear": 17000},
+  {"filename": "de440.eph", "url": "https://ssd.jpl.nasa.gov/ftp/eph/planets/Linux/de440/linux_p1550p2650.440", "sizeBytes": 102272352, "sha256": "29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062", "startYear": 1550, "endYear": 2650},
+  {"filename": "de441.eph", "url": "https://ephe.scryr.io/jpl/de441.eph", "sizeBytes": 2788676624, "sha256": "476096486def4e41bfceb29aa27f50784da0bce318902bcf7b88caad058cd4da", "startYear": -13000, "endYear": 17000}
+]

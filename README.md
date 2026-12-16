@@ -1,0 +1,96 @@
+# ephemeris-data
+
+Ephemeris files and the download manifest for
+[Ephemeris Dashboard](https://github.com/ninthhousestudios/ephemeris-dashboard).
+
+The binaries are **release assets**, not files in this tree. The app fetches
+
+    https://github.com/ninthhousestudios/ephemeris-data/releases/latest/download/manifest.json
+
+and offers what it lists, so files can be added, moved or withdrawn by
+publishing a release here, without releasing the app.
+
+## Where the files come from
+
+| Files | Source |
+|---|---|
+| `sepl*`, `semo*`, `seas*` `.se1`, `sepm*.se1` | [aloistr/swisseph](https://github.com/aloistr/swisseph) `ephe/` and `ephe/sat/` at `e28c26536716e03c4530c93d08996e8d1fbb6a23` |
+| `sepl*.se3` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `ephe/` at `f36abaa1ba417114fffac2967e4deba451433af7` |
+| `se*s.se1`, `s*s.se1` (19 named asteroids) | `https://ephe.scryr.io/ephe/`, fetched 2026-12-16 |
+| `sefstars.txt` | Ephemeris Dashboard `assets/ephe/sefstars.txt` at `445096f`, the Swiss Ephemeris star catalogue with additions |
+
+They are unmodified copies, apart from `sefstars.txt` as noted. All `.se1` and
+`.se3` files here are the 2026 generation, based on JPL DE441. They replace
+older files **of the same names** with different contents, so do not assume
+that two files called `sepl_18.se1` are the same.
+
+Not published: `seas_84.se1`, because Swiss Ephemeris 3 computes the main
+asteroids only for years -7800 to 8400.
+
+### Linked, not hosted
+
+The JPL `.eph` files are linked at their existing hosts, with the sha256 of
+what those hosts served on 2026-12-16 (`external.json`). de431 and de441 also
+exceed GitHub's 2 GiB asset limit.
+
+- `de440.eph` is JPL's own `linux_p1550p2650.440`; the copy that
+  `ephe.scryr.io` lists is gone (404).
+- The MD5 sums printed on the `ephe.scryr.io` index are out of date for de200
+  and de441. Its de441 is byte-identical to JPL's `linux_m13000p17000.441`;
+  its de200 has the length its header calls for, and three engines read it
+  alike.
+
+Other numbered asteroids are fetched from `ephe.scryr.io` through
+`asteroidUrlTemplate`. There is no checksum for those.
+
+## Manifest
+
+```
+schema               1; the app ignores a manifest with any other schema
+revision             YYYYMMDDNN, increases with every release
+asteroidUrlTemplate  {subdir} = ast<number / 1000>, {filename}
+files[]              filename, family, subdir?, startYear, endYear, sizeBytes,
+                     sha256, url, displayName?, mpcNumber?
+```
+
+Years are astronomical (0 = 1 BCE). Families: `planets`, `moon`,
+`mainAsteroids`, `numberedAsteroid`, `satellite`, `fixedStars`, `jpl`, and
+`se3` (one file holds planets, Moon and main asteroids). Apps skip families
+they do not know, so adding one does not break older versions.
+
+Removing an entry stops the file being offered. It never touches a copy
+someone has installed.
+
+## Publishing
+
+1. Check new `.se1`/`.se3` files against a reference C build:
+
+       tools/verify_engine.py --candidate <our swetest> --reference <C swetest> \
+           --dir <ephe dir> <files>
+
+   Use the `swisseph` build for `.se1`. For `.se3`, build `swisseph3` with
+   `-DSE3_NOBUILTIN`, or it may answer from compiled-in data.
+2. Build the manifest; only changed files are staged for upload:
+
+       tools/build_release.py --tag v2027.01.31 --revision 2027013101 \
+           --previous manifest.json <source dirs>
+
+   Every source directory must be given each time: a file that is not found
+   is dropped from the manifest. Never delete an old release, because the
+   manifest still points at its unchanged files.
+3. Commit `manifest.json`, push, then
+   `gh release create v2027.01.31 dist/v2027.01.31/*`. GitHub must mark it
+   "latest"; that is what the app reads.
+
+Verified for `v2026.12.16` with the engine in swisseph_rs 0.5.0 (swisseph-rs
+`1bb3bcc`): identical positions to the C library, to the 9 printed decimals,
+at 12 dates in each published `.se1` and `.se3` file.
+
+## Licence
+
+The Swiss Ephemeris files are redistributed under the GNU Affero General
+Public License (`LICENSE`), one of the two licences their copyright holders
+offer. Their notices are kept verbatim in `LICENSE.swisseph` (`.se1`) and
+`LICENSE.swisseph3` (`.se3`) and must accompany any copies. The scripts and
+manifest here are AGPL-3.0-or-later. This project is not affiliated with the
+Swiss Ephemeris project or with JPL.

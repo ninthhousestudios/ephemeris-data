@@ -1,0 +1,15 @@
+{
+  "asteroids": {
+    "5": "Astraea", "6": "Hebe", "7": "Iris", "8": "Flora", "9": "Metis", "10": "Hygiea", "16": "Psyche",
+    "433": "Eros", "1221": "Amor", "2060": "Chiron", "5145": "Pholus", "7066": "Nessus", "50000": "Quaoar",
+    "90377": "Sedna", "90482": "Orcus", "136108": "Haumea", "136199": "Eris", "136472": "Makemake", "225088": "Gonggong"
+  },
+  "satellites": {
+    "9401": "Phobos", "9402": "Deimos",
+    "9501": "Io", "9502": "Europa", "9503": "Ganymede", "9504": "Callisto", "9599": "Jupiter COB",
+    "9601": "Mimas", "9602": "Enceladus", "9603": "Tethys", "9604": "Dione", "9605": "Rhea", "9606": "Titan", "9607": "Hyperion", "9608": "Iapetus", "9699": "Saturn COB",
+    "9701": "Ariel", "9702": "Umbriel", "9703": "Titania", "9704": "Oberon", "9705": "Miranda", "9799": "Uranus COB",
+    "9801": "Triton", "9802": "Nereid", "9808": "Proteus", "9899": "Neptune COB",
+    "9901": "Charon", "9902": "Nix", "9903": "Hydra", "9904": "Kerberos", "9905": "Styx", "9999": "Pluto COB"
+  }
+}
