@@ -28,7 +28,8 @@ def run(binary, directory, jd, select):
     cmd = [binary, f"-edir{directory}", "-eswe", f"-bj{jd!r}", *select, *FRAME]
     r = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=60)
     rows, absent = {}, set()
-    for line in r.stdout.splitlines():
+    # swisseph-rs keeps a NUL that some files have inside the body name.
+    for line in r.stdout.replace("\0", "").splitlines():
         if not line.strip() or line.startswith(("error", "warning")):
             continue
         try:

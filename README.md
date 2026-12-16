@@ -17,6 +17,7 @@ publishing a release here, without releasing the app.
 | `sepl*`, `semo*`, `seas*` `.se1`, `sepm*.se1` | [aloistr/swisseph](https://github.com/aloistr/swisseph) `ephe/` and `ephe/sat/` at `e28c26536716e03c4530c93d08996e8d1fbb6a23` |
 | `sepl*.se3` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `ephe/` at `f36abaa1ba417114fffac2967e4deba451433af7` |
 | `se*s.se1`, `s*s.se1` (19 named asteroids) | `https://ephe.scryr.io/ephe/`, fetched 2026-12-16 |
+| `s9990*s.se1` (6 comets) | An existing install, files dated 2026-04-15. `ephe.scryr.io/ephe/ast999/` is now empty |
 | `sefstars.txt` | Ephemeris Dashboard `assets/ephe/sefstars.txt` at `445096f`, the Swiss Ephemeris star catalogue with additions |
 
 They are unmodified copies, apart from `sefstars.txt` as noted. All `.se1` and
@@ -26,6 +27,23 @@ that two files called `sepl_18.se1` are the same.
 
 Not published: `seas_84.se1`, because Swiss Ephemeris 3 computes the main
 asteroids only for years -7800 to 8400.
+
+### Comets
+
+Made by Astrodienst on 2026-04-10 from JPL Horizons orbits, under pseudo-MPC
+numbers: 999032 67P, 999043 NEOWISE, 999044 Halley, 999045 'Oumuamua,
+999046 Hale-Bopp, 999047 West (fragment A). They start in 1600; 67P and NEOWISE
+end in 2100, the others in 2199.
+
+Checked against Horizons on 2026-12-16, geocentric, every 10 years and daily
+for 60 days either side of a perihelion:
+
+- Typically within 0.05". The worst days near perihelion are 3.1" for
+  'Oumuamua and 2.4" for West; the others stay under 0.3".
+- 67P before its 1959 Jupiter encounter is only as good as the orbit is
+  knowable: the file is 1" from today's Horizons in 1900, 20" in 1800 and
+  about 0.5 degrees in 1600 (over 1 degree at close approaches). JPL's own
+  solutions for different apparitions differ from each other by far more.
 
 ### Linked, not hosted
 
@@ -85,6 +103,9 @@ someone has installed.
 Verified for `v2026.12.16` with the engine in swisseph_rs 0.5.0 (swisseph-rs
 `1bb3bcc`): identical positions to the C library, to the 9 printed decimals,
 at 12 dates in each published `.se1` and `.se3` file.
+
+The comets, added in `v2026.12.16.2`, were checked the same way at 40 dates
+each, with swisseph-rs `2dd51fd`.
 
 ## Licence
 

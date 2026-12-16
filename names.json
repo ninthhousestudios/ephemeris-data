@@ -4,6 +4,10 @@
     "433": "Eros", "1221": "Amor", "2060": "Chiron", "5145": "Pholus", "7066": "Nessus", "50000": "Quaoar",
     "90377": "Sedna", "90482": "Orcus", "136108": "Haumea", "136199": "Eris", "136472": "Makemake", "225088": "Gonggong"
   },
+  "comets": {
+    "999032": "67P/Churyumov-Gerasimenko", "999043": "C/2020 F3 (NEOWISE)", "999044": "1P/Halley",
+    "999045": "1I/'Oumuamua", "999046": "Hale-Bopp", "999047": "West"
+  },
   "satellites": {
     "9401": "Phobos", "9402": "Deimos",
     "9501": "Io", "9502": "Europa", "9503": "Ganymede", "9504": "Callisto", "9599": "Jupiter COB",

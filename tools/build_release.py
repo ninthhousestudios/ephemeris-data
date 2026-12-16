@@ -73,11 +73,13 @@ def describe(path, names):
     if m := ASTEROID.match(name):
         h = se_header(path)
         mpc = int(m[1])
+        # A comet's number is a pseudo-MPC number, so it is left out of the name.
+        comet = names["comets"].get(str(mpc))
         return {
             "family": "numberedAsteroid",
             "subdir": f"ast{mpc // 1000}",
             "mpcNumber": mpc,
-            "displayName": f"{names['asteroids'][str(mpc)]} ({mpc})",
+            "displayName": comet or f"{names['asteroids'][str(mpc)]} ({mpc})",
             "startYear": jd_year(h["start_jd"] + 30),
             "endYear": jd_year(h["end_jd"]),
         }
@@ -144,6 +146,10 @@ def main():
                 shutil.copyfile(path, os.path.join(dist, name))
                 uploads += 1
             files.append(entry)
+
+    # Apps list files in manifest order; keep it whatever the source dirs.
+    position = {name: i for i, name in enumerate(published)}
+    files.sort(key=lambda e: position.get(e["filename"], len(position)))
 
     seen = set()
     for e in files:
