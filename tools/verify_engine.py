@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ephe_files import SE3_ASTEROID_SPAN, se_header  # noqa: E402
+from ephe_files import SE3_ASTEROID_SPAN, se_header
 
 FRAME = ["-fPX", "-head", "-j2000", "-true", "-nonut", "-noaberr", "-nodefl"]
 MAJOR = {"sepl": "023456789", "semo": "1", "seas": "DFGHI"}
@@ -26,7 +26,7 @@ MAIN_ASTEROIDS = {"Ceres", "Pallas", "Juno", "Vesta"}
 def run(binary, directory, jd, select):
     """(positions by body, bodies without one, fell back to Moshier, raw text)."""
     cmd = [binary, f"-edir{directory}", "-eswe", f"-bj{jd!r}", *select, *FRAME]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    r = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=60)
     rows, absent = {}, set()
     for line in r.stdout.splitlines():
         if not line.strip() or line.startswith(("error", "warning")):

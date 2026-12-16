@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from ephe_files import SE3_ASTEROID_SPAN, jd_year, se_header  # noqa: E402
+from ephe_files import SE3_ASTEROID_SPAN, jd_year, se_header
 
 REPO = "ninthhousestudios/ephemeris-data"
 CHUNK = re.compile(r"^(sepl|semo|seas)(_|m)(\d{2,3})\.se([13])$")
