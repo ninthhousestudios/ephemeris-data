@@ -19,6 +19,7 @@ publishing a release here, without releasing the app.
 | `se*s.se1`, `s*s.se1` (19 named asteroids) | `https://ephe.scryr.io/ephe/`, fetched 2026-12-16 |
 | `s9990*s.se1` (6 comets) | An existing install, files dated 2026-04-15. `ephe.scryr.io/ephe/ast999/` is now empty |
 | `sefstars.txt` | Ephemeris Dashboard `assets/ephe/sefstars.txt` at `445096f`, the Swiss Ephemeris star catalogue with additions |
+| `asteroid_data.zip` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `asteroids/` at `9dd14616ed09b3362b9e74fe0492fb3ac4d61737` |
 
 They are unmodified copies, apart from `sefstars.txt` as noted. All `.se1` and
 `.se3` files here are the 2026 generation, based on JPL DE441. They replace
@@ -44,6 +45,13 @@ for 60 days either side of a perihelion:
   knowable: the file is 1" from today's Horizons in 1900, 20" in 1800 and
   about 0.5 degrees in 1600 (over 1 degree at close approaches). JPL's own
   solutions for different apparitions differ from each other by far more.
+
+### Asteroid data pack
+
+`asteroid_data.zip` (pack version 2026-12-07) holds no positions. It has the
+names, theme lists, discovery notes and naming notes of all 26,664 named
+asteroids, as tab-separated tables, with its own `README.md` describing them.
+Its texts have several licences, see [Licence](#asteroid-naming-texts).
 
 ### Linked, not hosted
 
@@ -72,8 +80,10 @@ files[]              filename, family, subdir?, startYear, endYear, sizeBytes,
 ```
 
 Years are astronomical (0 = 1 BCE). Families: `planets`, `moon`,
-`mainAsteroids`, `numberedAsteroid`, `satellite`, `fixedStars`, `jpl`, and
-`se3` (one file holds planets, Moon and main asteroids). Apps skip families
+`mainAsteroids`, `numberedAsteroid`, `satellite`, `fixedStars`, `jpl`, `se3`
+(one file holds planets, Moon and main asteroids), and `asteroidData` (the
+asteroid data pack, a zip). `fixedStars` and `asteroidData` cover no years;
+their `startYear` and `endYear` are 0. Apps skip families
 they do not know, so adding one does not break older versions.
 
 Removing an entry stops the file being offered. It never touches a copy
@@ -115,3 +125,22 @@ offer. Their notices are kept verbatim in `LICENSE.swisseph` (`.se1`) and
 `LICENSE.swisseph3` (`.se3`) and must accompany any copies. The scripts and
 manifest here are AGPL-3.0-or-later. This project is not affiliated with the
 Swiss Ephemeris project or with JPL.
+
+### Asteroid naming texts
+
+In `asteroid_data.zip`, the tables `asteroids.tsv`, `themes.tsv` and
+`discovery.tsv`, and the compilation and layout of `naming.tsv`, are part of
+Swiss Ephemeris, under the same terms as above (`LICENSE.swisseph3`). The
+naming texts are **not**: their copyright stays with their sources, and the
+`licence` column of `naming.tsv` says, row by row, which terms apply.
+
+| `licence` | Source of the text | Terms |
+|---|---|---|
+| `MPC` | Minor Planet Circulars, from the IAU Minor Planet Center database | [Freely available to the public](https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/); name the Minor Planet Center as the source |
+| `CC-BY-4.0` | WGSBN Bulletin, IAU Working Group Small Bodies Nomenclature | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); keep the source |
+| `CC-BY-SA-4.0` | English Wikipedia, shortened and edited by Astrodienst | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); keep the source, share changes under the same licence |
+| `JPL` | JPL Small-Body Database | Keep the source |
+| `SE` | Astrodienst's own text | Swiss Ephemeris licence, as above |
+
+The `meaning` column is from English Wikipedia, under CC BY-SA 4.0. Anything
+that displays a text must show its `source` with it.

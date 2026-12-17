@@ -4,10 +4,10 @@
     tools/build_release.py --tag v2026.12.16 --revision 2026121601 \\
         --previous manifest.json SOURCE_DIR...
 
-Every .se1/.se3 file and sefstars.txt found in the source directories is
-published, plus the third-party entries of external.json. A file whose sha256
-is unchanged since --previous keeps its old URL, so a release only uploads
-what changed. Writes ./manifest.json and fills ./dist/<tag>/ for
+Every .se1/.se3 file, sefstars.txt and asteroid_data.zip found in the source
+directories is published, plus the third-party entries of external.json. A file
+whose sha256 is unchanged since --previous keeps its old URL, so a release only
+uploads what changed. Writes ./manifest.json and fills ./dist/<tag>/ for
 `gh release create`.
 """
 
@@ -27,6 +27,11 @@ REPO = "ninthhousestudios/ephemeris-data"
 CHUNK = re.compile(r"^(sepl|semo|seas)(_|m)(\d{2,3})\.se([13])$")
 SATELLITE = re.compile(r"^sepm(9\d{3})\.se1$")
 ASTEROID = re.compile(r"^se?(\d{5,6})s\.se1$")
+# Published under fixed names. They cover no years: startYear and endYear are 0.
+YEARLESS = {
+    "sefstars.txt": ("fixedStars", "Fixed Stars Catalog"),
+    "asteroid_data.zip": ("asteroidData", "Asteroid Names and Themes"),
+}
 CHUNK_FAMILY = {"sepl": "planets", "semo": "moon", "seas": "mainAsteroids"}
 REQUIRED = {"filename", "family", "url", "sizeBytes", "sha256", "startYear", "endYear"}
 
@@ -39,12 +44,13 @@ def sha256(path):
 def describe(path, names):
     """Manifest fields for one file, or None when it is not published."""
     name = os.path.basename(path)
-    if name == "sefstars.txt":
+    if name in YEARLESS:
+        family, display_name = YEARLESS[name]
         return {
-            "family": "fixedStars",
+            "family": family,
             "startYear": 0,
             "endYear": 0,
-            "displayName": "Fixed Stars Catalog",
+            "displayName": display_name,
         }
     if m := CHUNK.match(name):
         prefix, era, nn, fmt = m[1], m[2], int(m[3]), m[4]
@@ -123,7 +129,7 @@ def main():
             if (
                 not os.path.isfile(path)
                 or not name.endswith((".se1", ".se3"))
-                and name != "sefstars.txt"
+                and name not in YEARLESS
             ):
                 continue
             fields = describe(path, names)
