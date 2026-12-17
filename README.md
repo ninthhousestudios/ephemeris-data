@@ -3,7 +3,8 @@
 Ephemeris files and the download manifest for
 [Ephemeris Dashboard](https://github.com/ninthhousestudios/ephemeris-dashboard).
 
-The binaries are **release assets**, not files in this tree. The app fetches
+The binaries are **release assets**, not files in this tree. The one data file
+tracked here is the star catalogue, [`sefstars.txt`](#star-catalogue). The app fetches
 
     https://github.com/ninthhousestudios/ephemeris-data/releases/latest/download/manifest.json
 
@@ -18,7 +19,7 @@ publishing a release here, without releasing the app.
 | `sepl*.se3` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `ephe/` at `f36abaa1ba417114fffac2967e4deba451433af7`; `seplm42.se3` and `seplm132.se3` at `c9a4dbe5e37322446349f6c201250594870b021c` |
 | `se*s.se1`, `s*s.se1` (19 named asteroids) | `https://ephe.scryr.io/ephe/`, fetched 2026-12-16 |
 | `s9990*s.se1` (6 comets) | An existing install, files dated 2026-04-15. `ephe.scryr.io/ephe/ast999/` is now empty |
-| `sefstars.txt` | Ephemeris Dashboard `assets/ephe/sefstars.txt` at `445096f`, the Swiss Ephemeris star catalogue with additions |
+| `sefstars.txt` | Tracked in this repo: the Swiss Ephemeris star catalogue with additions |
 | `asteroid_data.zip` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `asteroids/` at `9dd14616ed09b3362b9e74fe0492fb3ac4d61737` |
 
 They are unmodified copies, apart from `sefstars.txt` as noted. All `.se1` and
@@ -28,6 +29,17 @@ that two files called `sepl_18.se1` are the same.
 
 Not published: `seas_84.se1`, because Swiss Ephemeris 3 computes the main
 asteroids only for years -7800 to 8400.
+
+### Star catalogue
+
+`sefstars.txt` in this repo is the master copy. Edit it here, then copy it to the
+projects that carry their own (Ephemeris Dashboard `assets/ephe/`, libaditya
+`libaditya/ephe/`, swisseph-rs `ephe/`); never edit those. The first version is
+the one published in `v2026.12.16`.
+
+After an edit, copy it to swisseph-rs and run `cargo test --test sefstars_file`
+there. That checks the record order, that every designation also has a name line,
+and that the two copies are identical.
 
 ### Comets
 
@@ -103,9 +115,10 @@ someone has installed.
        tools/build_release.py --tag v2027.01.31 --revision 2027013101 \
            --previous manifest.json <source dirs>
 
-   Every source directory must be given each time: a file that is not found
-   is dropped from the manifest. Never delete an old release, because the
-   manifest still points at its unchanged files.
+   `sefstars.txt` always comes from this repo. Every source directory must be
+   given each time: a file that is not found is dropped from the manifest. Never
+   delete an old release, because the manifest still points at its unchanged
+   files.
 3. Commit `manifest.json`, push, then
    `gh release create v2027.01.31 dist/v2027.01.31/*`. GitHub must mark it
    "latest"; that is what the app reads.

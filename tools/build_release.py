@@ -4,8 +4,9 @@
     tools/build_release.py --tag v2026.12.16 --revision 2026121601 \\
         --previous manifest.json SOURCE_DIR...
 
-Every .se1/.se3 file, sefstars.txt and asteroid_data.zip found in the source
-directories is published, plus the third-party entries of external.json. A file
+Every .se1/.se3 file and asteroid_data.zip found in the source directories is
+published, plus the sefstars.txt tracked in this repo (copies of it in the source
+directories are ignored) and the third-party entries of external.json. A file
 whose sha256 is unchanged since --previous keeps its old URL, so a release only
 uploads what changed. Writes ./manifest.json and fills ./dist/<tag>/ for
 `gh release create`.
@@ -123,9 +124,12 @@ def main():
 
     files = [{"family": "jpl", **e} for e in external]
     skipped, uploads = [], 0
-    for source in a.sources:
+    for source in [ROOT, *a.sources]:
         for path in sorted(os.path.join(source, n) for n in os.listdir(source)):
             name = os.path.basename(path)
+            # The star catalogue is maintained here: ROOT gives that file and no other.
+            if (source == ROOT) != (name == "sefstars.txt"):
+                continue
             if (
                 not os.path.isfile(path)
                 or not name.endswith((".se1", ".se3"))
