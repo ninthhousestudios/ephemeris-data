@@ -15,7 +15,7 @@ publishing a release here, without releasing the app.
 | Files | Source |
 |---|---|
 | `sepl*`, `semo*`, `seas*` `.se1`, `sepm*.se1` | [aloistr/swisseph](https://github.com/aloistr/swisseph) `ephe/` and `ephe/sat/` at `e28c26536716e03c4530c93d08996e8d1fbb6a23` |
-| `sepl*.se3` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `ephe/` at `f36abaa1ba417114fffac2967e4deba451433af7` |
+| `sepl*.se3` | [aloistr/swisseph3](https://github.com/aloistr/swisseph3) `ephe/` at `f36abaa1ba417114fffac2967e4deba451433af7`; `seplm42.se3` and `seplm132.se3` at `c9a4dbe5e37322446349f6c201250594870b021c` |
 | `se*s.se1`, `s*s.se1` (19 named asteroids) | `https://ephe.scryr.io/ephe/`, fetched 2026-12-16 |
 | `s9990*s.se1` (6 comets) | An existing install, files dated 2026-04-15. `ephe.scryr.io/ephe/ast999/` is now empty |
 | `sefstars.txt` | Ephemeris Dashboard `assets/ephe/sefstars.txt` at `445096f`, the Swiss Ephemeris star catalogue with additions |
@@ -116,6 +116,12 @@ at 12 dates in each published `.se1` and `.se3` file.
 
 The comets, added in `v2026.12.16.2`, were checked the same way at 40 dates
 each, with swisseph-rs `2dd51fd`.
+
+`v2026.12.17.2` replaces `seplm42.se3` and `seplm132.se3` with the files that
+Astrodienst rebuilt on 2026-11-22. The old ones stopped too early, so dates at
+the very end of their range, such as 1 January -3600 (Julian), gave an "upper
+limit" error. Checked the same way at 60 dates each, with swisseph-rs
+`2c71bdc`.
 
 ## Licence
 
