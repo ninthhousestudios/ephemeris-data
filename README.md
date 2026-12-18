@@ -136,6 +136,10 @@ the very end of their range, such as 1 January -3600 (Julian), gave an "upper
 limit" error. Checked the same way at 60 dates each, with swisseph-rs
 `2c71bdc`.
 
+`v2026.12.18` republishes only `sefstars.txt`: the swisseph3 test records
+(AA11, GCRS00, Zero2000, ZerL2000, Sun Pole, Test) are commented out, following
+swisseph3 `2b19744`/`44da1c6`, and 52 exact duplicate lines are dropped.
+
 ## Licence
 
 The Swiss Ephemeris files are redistributed under the GNU Affero General
