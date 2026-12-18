@@ -119,6 +119,27 @@ someone has installed.
    given each time: a file that is not found is dropped from the manifest. Never
    delete an old release, because the manifest still points at its unchanged
    files.
+
+   The published files come from these sibling checkouts:
+
+   | Files | Source directory |
+   |---|---|
+   | `sepl_*`, `semo_*`, `seas_*` `.se1` | `../swisseph/ephe` |
+   | `sepm9*.se1` (planetary moons) | `../swisseph/ephe/sat` |
+   | `.se3` | `../swisseph3/ephe` |
+   | `asteroid_data.zip` | `../swisseph3/asteroids` |
+   | Numbered asteroids and comets | none: only in `dist/<tag>/` |
+
+   The numbered asteroids and comets have no source copy on disk, so the
+   directories above cannot rebuild the manifest by themselves. When only some
+   files change, build from what is already published instead: make one
+   directory of symlinks, each pointing at
+   `dist/<tag>/<file>` (the tag from the file's URL in the current
+   `manifest.json`), add the new files to it, and pass that one directory.
+   `v2026.12.18` was built this way. It needs `dist/` to keep every earlier
+   release. `dist/` is not tracked; restore a missing one with
+   `gh release download <tag> -D dist/<tag>`. Check that `git diff manifest.json` changes only the entries you
+   meant to change.
 3. Commit `manifest.json`, push, then
    `gh release create v2027.01.31 dist/v2027.01.31/*`. GitHub must mark it
    "latest"; that is what the app reads.
