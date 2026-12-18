@@ -19,6 +19,7 @@ import os
 import re
 import shutil
 import sys
+import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -42,17 +43,31 @@ def sha256(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def named_asteroid_count(path):
+    """Data rows of asteroids.tsv in the pack: neither comment nor column header."""
+    with zipfile.ZipFile(path) as z:
+        (member,) = [n for n in z.namelist() if n.endswith("/asteroids.tsv")]
+        rows = z.read(member).decode("utf-8").splitlines()
+    count = sum(1 for r in rows if r[:1].isdigit())
+    if count <= 0:
+        sys.exit(f"{path}: no asteroids in {member}")
+    return count
+
+
 def describe(path, names):
     """Manifest fields for one file, or None when it is not published."""
     name = os.path.basename(path)
     if name in YEARLESS:
         family, display_name = YEARLESS[name]
-        return {
+        fields = {
             "family": family,
             "startYear": 0,
             "endYear": 0,
             "displayName": display_name,
         }
+        if family == "asteroidData":
+            fields["itemCount"] = named_asteroid_count(path)
+        return fields
     if m := CHUNK.match(name):
         prefix, era, nn, fmt = m[1], m[2], int(m[3]), m[4]
         h = se_header(path)

@@ -88,8 +88,12 @@ schema               1; the app ignores a manifest with any other schema
 revision             YYYYMMDDNN, increases with every release
 asteroidUrlTemplate  {subdir} = ast<number / 1000>, {filename}
 files[]              filename, family, subdir?, startYear, endYear, sizeBytes,
-                     sha256, url, displayName?, mpcNumber?
+                     sha256, url, displayName?, mpcNumber?, itemCount?
 ```
+
+`itemCount` is only on the `asteroidData` entry: the number of named asteroids
+in the pack, counted from its `asteroids.tsv` when the release is built. It is
+for display before the pack is installed; apps that do not know it ignore it.
 
 Years are astronomical (0 = 1 BCE). Families: `planets`, `moon`,
 `mainAsteroids`, `numberedAsteroid`, `satellite`, `fixedStars`, `jpl`, `se3`
