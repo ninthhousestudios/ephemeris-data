@@ -12,6 +12,7 @@ import argparse
 import math
 import os
 import random
+import re
 import subprocess
 import sys
 
@@ -50,8 +51,9 @@ def run(binary, directory, jd, select):
 def selection(name):
     if name.startswith("sepm"):
         return ["-pv", f"-xv{name[4:8]}"]
-    if name[:4] not in MAJOR:  # se00433s.se1, s136199s.se1
-        return ["-ps", "-xs" + "".join(c for c in name[:-5] if c.isdigit()).lstrip("0")]
+    # se00433s.se1, s136199s.se1; the long files have no "s" before the dot
+    if m := re.match(r"se?0*(\d+)s?\.se1$", name):
+        return ["-ps", f"-xs{m[1]}"]
     if name.endswith(".se3"):
         return ["-p0123456789DFGHI"]
     return ["-p" + MAJOR[name[:4]]]
